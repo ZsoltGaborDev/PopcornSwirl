@@ -7,20 +7,34 @@
 //
 
 import UIKit
+import AVFoundation
+import AVKit
 
-class LatestVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
+class LatestVC: UIViewController, UITableViewDelegate, UITableViewDataSource, LatestMoviesCellDelegate {
     
     @IBOutlet weak var tableView: UITableView!
     
-    var dataScource: [MovieBrief] {
+    override var preferredStatusBarStyle: UIStatusBarStyle {
+        return .lightContent
+    }
+    var tableViewDelegate: UITableView!
+    var dataSource: [MovieBrief] {
         return DataManager.shared.mediaList
     }
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        
+        print(DataManager.shared.bookmarkedList.count)
         config()
         loadData()
+        NotificationCenter.default.addObserver(self,
+        selector: #selector(self.appEnteredFromBackground),
+        name: UIApplication.willEnterForegroundNotification, object: nil)
+    }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        pausePlayeVideos()
     }
     
     func config() {
@@ -30,9 +44,11 @@ class LatestVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
     }
     
     func loadData() {
-        MediaService.getMovieList(term: "a+m") { (success, list) in
+        MediaService.getMovieList(term: "movie") { (success, list) in
             if success, let list = list {
-                DataManager.shared.mediaList = list
+                let ready = list.sorted(by: { $0.releaseDate!.compare($1.releaseDate!) == .orderedDescending })
+                
+                DataManager.shared.mediaList = ready
                 DispatchQueue.main.async {
                     self.tableView.reloadData()
                 }
@@ -56,30 +72,40 @@ class LatestVC: UIViewController, UITableViewDelegate, UITableViewDataSource {
     }
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return dataScource.count
+        return dataSource.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "latestMoviesCell", for: indexPath) as! LatestMoviesCell
-        let movieBrief = dataScource[indexPath.row]
-        cell.populate(movieBrief: movieBrief)
-        
-        if let artworkData = movieBrief.artworkData,
-            let artwork = UIImage(data: artworkData) {
-            cell.setImage(image: artwork)
-        }
-        else if let imageURL = URL(string: movieBrief.artworkUrl) {
-            MediaService.getImage(imageUrl: imageURL, completion: { (success, imageData) in
-                if success, let imageData = imageData,
-                    let artwork = UIImage(data: imageData) {
-                        movieBrief.artworkData = imageData
-                    DispatchQueue.main.async {
-                        cell.setImage(image: artwork)
-                    }
-                }
-            })
-        }
+        cell.delegate = self
+        cell.delegate?.tableViewDelegate = tableView
+        let movieBrief = dataSource[indexPath.row]
+        cell.configureCell(movieBrief: movieBrief)
+        cell.removeBtn.isHidden = true
         return cell
+    }
+    
+    func tableView(_ tableView: UITableView, didEndDisplaying cell: UITableViewCell, forRowAt indexPath: IndexPath) {
+        if let videoCell = cell as? ASAutoPlayVideoLayerContainer, videoCell.videoURL != nil {
+            ASVideoPlayerController.sharedVideoPlayer.removeLayerFor(cell: videoCell)
+        }
+    }
+    
+    @objc func appEnteredFromBackground() {
+        ASVideoPlayerController.sharedVideoPlayer.pausePlayeVideosFor(tableView: tableView, appEnteredFromBackground: true)
+    }
+
+    func pausePlayeVideos(){
+        ASVideoPlayerController.sharedVideoPlayer.pausePlayeVideosFor(tableView: tableView)
+    }
+    
+    func scrollViewDidEndDragging(_ scrollView: UIScrollView, willDecelerate decelerate: Bool) {
+        if !decelerate {
+            pausePlayeVideos()
+        }
+    }
+    func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) {
+        pausePlayeVideos()
     }
 }
 
