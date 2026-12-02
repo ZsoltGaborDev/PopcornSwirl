@@ -7,7 +7,7 @@
 //
 import UIKit
 import Foundation
-import Firebase
+import FirebaseFirestore
 
 class DataManager {
     

@@ -12,10 +12,10 @@
 import UIKit
 import AVFoundation
 import AVKit
-import Firebase
+import FirebaseAuth
 import GoogleMobileAds
 
-class LatestVC: UIViewController, UITableViewDelegate, UITableViewDataSource, LatestMoviesCellDelegate, GADInterstitialDelegate {
+class LatestVC: UIViewController, UITableViewDelegate, UITableViewDataSource, LatestMoviesCellDelegate {
 
     
     @IBOutlet weak var tableView: UITableView!
@@ -31,7 +31,7 @@ class LatestVC: UIViewController, UITableViewDelegate, UITableViewDataSource, La
         return DataManager.shared.mediaList
     }
     var filteredDataSource: [MovieBrief] = []
-    var interstitial: GADInterstitial?
+    private var interstitial: InterstitialAd?
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
@@ -53,7 +53,9 @@ class LatestVC: UIViewController, UITableViewDelegate, UITableViewDataSource, La
         tableView.reloadData()
     }
     func config() {
-        interstitial = createAndLoadInterstitial()
+        Task {
+            await loadInterstitial()
+        }
         logOutBtn.contentHorizontalAlignment = UIControl.ContentHorizontalAlignment.left
         searchBar.delegate = self
         if let textfield = searchBar.value(forKey: "searchField") as? UITextField {
@@ -115,26 +117,7 @@ class LatestVC: UIViewController, UITableViewDelegate, UITableViewDataSource, La
     override func viewDidDisappear(_ animated: Bool) {
         ASVideoPlayerController.sharedVideoPlayer.manuallyPausePlayeVideosFor(tableView: tableView)
     }
-    private func createAndLoadInterstitial() -> GADInterstitial? {
-        interstitial = GADInterstitial(adUnitID: "ca-app-pub-3940256099942544/1033173712")
-        
-        guard let interstitial = interstitial else {
-            return nil
-        }
-        
-        let request = GADRequest()
-        // Remove the following line before you upload the app
-        //request.testDevices = [ kGADSimulatorID ]
-        interstitial.load(request)
-        interstitial.delegate = self
-        
-        return interstitial
-    }
-    func interstitialDidReceiveAd(_ ad: GADInterstitial) {        ad.present(fromRootViewController: self)
-    }
-    func interstitialDidFail(toPresentScreen ad: GADInterstitial) {
-        print("Fail to receive interstitial")
-    }
+    
     @IBAction func onLogOutBtn(_ sender: Any) {
         do {
             try Auth.auth().signOut()
@@ -147,6 +130,31 @@ class LatestVC: UIViewController, UITableViewDelegate, UITableViewDataSource, La
     }
     func removeFromWatched(_ cell: LatestMoviesCell) {
         //no need here
+    }
+    
+    @MainActor
+    private func loadInterstitial() async {
+        do {
+            interstitial = try await InterstitialAd.load(
+                with: "ca-app-pub-3940256099942544/4411468910",
+                request: Request()
+            )
+            interstitial?.fullScreenContentDelegate = self
+        } catch {
+            interstitial = nil
+            print("Interstitial failed to load: \(error.localizedDescription)")
+        }
+    }
+
+    @MainActor
+    private func presentInterstitialIfReady() {
+        guard let ad = interstitial,
+              viewIfLoaded?.window != nil,
+              presentedViewController == nil else {
+            return
+        }
+
+        ad.present(from: self)
     }
 }
 
@@ -167,6 +175,26 @@ extension LatestVC: UISearchBarDelegate {
     }
     func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
         searchBar.resignFirstResponder()
+    }
+}
+
+extension LatestVC: FullScreenContentDelegate {
+    func adDidDismissFullScreenContent(
+        _ ad: any FullScreenPresentingAd
+    ) {
+        interstitial = nil
+
+        Task {
+            await loadInterstitial()
+        }
+    }
+
+    func ad(
+        _ ad: any FullScreenPresentingAd,
+        didFailToPresentFullScreenContentWithError error: Error
+    ) {
+        interstitial = nil
+        print("Interstitial failed to present: \(error.localizedDescription)")
     }
 }
 

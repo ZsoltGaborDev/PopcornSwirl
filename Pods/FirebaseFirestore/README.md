@@ -1,232 +1,199 @@
-# Firebase iOS Open Source Development [![Build Status](https://travis-ci.org/firebase/firebase-ios-sdk.svg?branch=master)](https://travis-ci.org/firebase/firebase-ios-sdk)
+<p align="center">
+  <a href="https://cocoapods.org/pods/Firebase">
+    <img src="https://img.shields.io/github/v/release/Firebase/firebase-ios-sdk?style=flat&label=CocoaPods"/>
+  </a>
+  <a href="https://swiftpackageindex.com/firebase/firebase-ios-sdk">
+    <img src="https://img.shields.io/github/v/release/Firebase/firebase-ios-sdk?style=flat&label=Swift%20Package%20Index&color=red"/>
+  </a>
+  <a href="https://cocoapods.org/pods/Firebase">
+    <img src="https://img.shields.io/github/license/Firebase/firebase-ios-sdk?style=flat"/>
+  </a><br/>
+  <a href="https://swiftpackageindex.com/firebase/firebase-ios-sdk">
+    <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Ffirebase%2Ffirebase-ios-sdk%2Fbadge%3Ftype%3Dplatforms"/>
+  </a>
+  <a href="https://swiftpackageindex.com/firebase/firebase-ios-sdk">
+    <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Ffirebase%2Ffirebase-ios-sdk%2Fbadge%3Ftype%3Dswift-versions"/>
+  </a>
+</p>
 
-This repository contains a subset of the Firebase iOS SDK source. It currently
-includes FirebaseCore, FirebaseABTesting, FirebaseAuth, FirebaseDatabase,
-FirebaseFirestore, FirebaseFunctions, FirebaseInstanceID, FirebaseInAppMessaging,
-FirebaseInAppMessagingDisplay, FirebaseMessaging, FirebaseRemoteConfig, and
-FirebaseStorage.
+> [!WARNING]
+> **CocoaPods:** New versions of the Firebase Apple SDK will no longer be
+> published to CocoaPods after **October 2026**. Existing CocoaPods versions
+> will remain available and installations will remain functional. See the
+> [migration guide](https://firebase.google.com/docs/ios/cocoapods-deprecation)
+> for more information.
 
-The repository also includes GoogleUtilities source. The
-[GoogleUtilities](GoogleUtilities/README.md) pod is
-a set of utilities used by Firebase and other Google products.
+> [!TIP]
+> **Preview Release:** Firebase AI Logic's Gemini Foundation Models framework
+> adapter is now available in preview. Get started by visiting the
+> [documentation](https://firebase.google.com/docs/ai-logic/apple-foundation-models-framework/get-started).
 
-Firebase is an app development platform with tools to help you build, grow and
-monetize your app. More information about Firebase can be found at
-[https://firebase.google.com](https://firebase.google.com).
+# Firebase Apple Open Source Development
+
+This repository contains the source code for all Apple platform Firebase
+libraries except `FirebaseAnalytics`.
+
+Firebase is an app development platform with libraries, services, and tools to
+help you build, grow, and monetize your app. Learn more about Firebase at the
+[official Firebase website](https://firebase.google.com).
+
+### Supported Firebase Products
+
+The following products are open-source and included in this repository:
+
+*   [Firebase AI Logic](https://firebase.google.com/docs/ai-logic) (`FirebaseAI`)
+*   [App Check](https://firebase.google.com/docs/app-check) (`FirebaseAppCheck`)
+*   [App Distribution](https://firebase.google.com/docs/app-distribution) (`FirebaseAppDistribution`)
+*   [Authentication](https://firebase.google.com/docs/auth) (`FirebaseAuth`)
+*   [Cloud Firestore](https://firebase.google.com/docs/firestore) (`FirebaseFirestore`)
+*   [Cloud Functions](https://firebase.google.com/docs/functions) (`FirebaseFunctions`)
+*   [Cloud Messaging](https://firebase.google.com/docs/cloud-messaging) (`FirebaseMessaging`)
+*   [Crashlytics](https://firebase.google.com/docs/crashlytics) (`FirebaseCrashlytics`)
+*   [In-App Messaging](https://firebase.google.com/docs/in-app-messaging) (`FirebaseInAppMessaging`)
+*   [Performance Monitoring](https://firebase.google.com/docs/perf-mon) (`FirebasePerformance`)
+*   [Realtime Database](https://firebase.google.com/docs/database) (`FirebaseDatabase`)
+*   [Remote Config](https://firebase.google.com/docs/remote-config) (`FirebaseRemoteConfig`)
+*   [Storage](https://firebase.google.com/docs/storage) (`FirebaseStorage`)
+
+> [!NOTE]
+> **Firebase Analytics** is not open-source, but its pre-compiled binaries are
+> included when installing Firebase via Swift Package Manager or CocoaPods.
 
 ## Installation
 
-See the three subsections for details about three different installation methods.
-1. [Standard pod install](README.md#standard-pod-install)
-1. [Installing from the GitHub repo](README.md#installing-from-github)
-1. [Experimental Carthage](README.md#carthage-ios-only)
+See the subsections below for details about the different installation methods.
+Where available, it's recommended to install libraries with a `Swift` suffix to
+get the best experience when writing your app in Swift.
 
-### Standard pod install
+- [Swift Package Manager](#swift-package-manager-installation)
+- [CocoaPods](#cocoapods-installation)
+- [Install from GitHub](#install-from-github)
+- [Experimental Carthage](#carthage-ios-only)
+- [Framework or library](#use-firebase-from-a-framework-or-a-library)
 
-Go to
-[https://firebase.google.com/docs/ios/setup](https://firebase.google.com/docs/ios/setup).
+### Swift Package Manager installation
 
-### Installing from GitHub
+Find instructions for installing using
+[Swift Package Manager](https://swift.org/package-manager/) in the
+[Firebase get started documentation](https://firebase.google.com/docs/ios/setup).
 
-For releases starting with 5.0.0, the source for each release is also deployed
-to CocoaPods master and available via standard
-[CocoaPods Podfile syntax](https://guides.cocoapods.org/syntax/podfile.html#pod).
+### CocoaPods installation
 
-These instructions can be used to access the Firebase repo at other branches,
-tags, or commits.
+Find instructions for installing with CocoaPods (`pod install`) in the
+[Firebase installation options documentation](https://firebase.google.com/docs/ios/installation-methods#cocoapods).
+
+**Note:** To accommodate the read-only announcement from CocoaPods, Firebase
+will stop publishing new versions to CocoaPods in October 2026.
+[Learn more.](https://firebase.google.com/docs/ios/cocoapods-deprecation)
+
+### Install from GitHub
+
+You can install from GitHub to access the Firebase repo at other branches, tags,
+or commits.
 
 #### Background
 
-See
-[the Podfile Syntax Reference](https://guides.cocoapods.org/syntax/podfile.html#pod)
-for instructions and options about overriding pod source locations.
+For instructions and options about overriding pod source locations, see the
+[Podfile Syntax Reference](https://guides.cocoapods.org/syntax/podfile.html#pod).
 
-#### Accessing Firebase Source Snapshots
+#### Access Firebase source snapshots
 
-All of the official releases are tagged in this repo and available via CocoaPods. To access a local
-source snapshot or unreleased branch, use Podfile directives like the following:
+All official releases are tagged in this repo and available via CocoaPods. To
+access a local source snapshot or unreleased branch, use Podfile directives.
+Here are some example directives which use `FirebaseFirestore` as the example
+library.
 
-To access FirebaseFirestore via a branch:
+To access `FirebaseFirestore` via a **branch**:
+
+```ruby
+pod 'FirebaseCore', :git => 'https://github.com/firebase/firebase-ios-sdk.git', :branch => 'main'
+pod 'FirebaseFirestore', :git => 'https://github.com/firebase/firebase-ios-sdk.git', :branch => 'main'
 ```
-pod 'FirebaseCore', :git => 'https://github.com/firebase/firebase-ios-sdk.git', :branch => 'master'
-pod 'FirebaseFirestore', :git => 'https://github.com/firebase/firebase-ios-sdk.git', :branch => 'master'
-```
 
-To access FirebaseMessaging via a checked out version of the firebase-ios-sdk repo do:
+To access `FirebaseFirestore` via a **checked-out version** of the `firebase-ios-sdk` repo:
 
-```
+```ruby
 pod 'FirebaseCore', :path => '/path/to/firebase-ios-sdk'
-pod 'FirebaseMessaging', :path => '/path/to/firebase-ios-sdk'
+pod 'FirebaseFirestore', :path => '/path/to/firebase-ios-sdk'
 ```
 
 ### Carthage (iOS only)
 
-Instructions for the experimental Carthage distribution are at
-[Carthage](Carthage.md).
+Find instructions for the experimental Carthage distribution (iOS only) at
+[Carthage.md](Carthage.md) within this repo.
 
-### Rome
+### Use Firebase from a Framework or a library
 
-Instructions for installing binary frameworks via
-[Rome](https://github.com/CocoaPods/Rome) are at [Rome](Rome.md).
+Find details about using Firebase from a Framework or a library at
+[firebase_in_libraries.md](docs/firebase_in_libraries.md) within this repo.
 
-## Development
 
-To develop Firebase software in this repository, ensure that you have at least
-the following software:
+## Building with Firebase on Apple platforms
 
-  * Xcode 10.1 (or later)
-  * CocoaPods 1.7.2 (or later)
+Firebase provides official beta support for macOS, Catalyst, and tvOS. visionOS
+and watchOS are community supported. Thanks to community contributions for many
+of the multi-platform PRs.
 
-For the pod that you want to develop:
+At this time, most Firebase products are available across Apple platforms. There
+are still a few gaps, especially on visionOS and watchOS. For details about the
+current support matrix, see
+[this chart](https://firebase.google.com/docs/ios/learn-more#firebase_library_support_by_platform)
+in the Firebase documentation.
 
-`pod gen Firebase{name here}.podspec --local-sources=./ --auto-open`
+### visionOS
 
-Note: If the CocoaPods cache is out of date, you may need to run
-`pod repo update` before the `pod gen` command.
+Where supported, visionOS works as expected with the exception of Firestore via
+Swift Package Manager where it is required to use the source distribution.
 
-Firestore has a self contained Xcode project. See
-[Firestore/README.md](Firestore/README.md).
+To enable the Firestore source distribution, quit Xcode and open the desired
+project from the command line with the `FIREBASE_SOURCE_FIRESTORE` environment
+variable: `open --env FIREBASE_SOURCE_FIRESTORE /path/to/project.xcodeproj`.
+To go back to using the binary distribution of Firestore, quit Xcode and open
+Xcode like normal, without the environment variable.
 
-### Adding a New Firebase Pod
+### watchOS
 
-See [AddNewPod.md](AddNewPod.md).
+Thanks to contributions from the community, many of Firebase SDKs now compile,
+run unit tests, and work on watchOS. See the
+[Independent Watch App Sample](Example/watchOSSample).
 
-### Code Formatting
+Keep in mind that watchOS is not officially supported by Firebase. While we can
+catch basic unit test issues with GitHub Actions, there may be some changes
+where the SDK no longer works as expected on watchOS. If you encounter this,
+please [file an issue](https://github.com/firebase/firebase-ios-sdk/issues).
 
-To ensure that the code is formatted consistently, run the script
-[./scripts/style.sh](https://github.com/firebase/firebase-ios-sdk/blob/master/scripts/style.sh)
-before creating a PR.
+During app setup in the console, you may get to a step that mentions something
+like "Checking if the app has communicated with our servers". This relies on
+`FirebaseAnalytics` and will not work on watchOS.
+**It's safe to ignore the message and continue**, the rest of the SDKs will work
+as expected.
 
-Travis will verify that any code changes are done in a style compliant way. Install
-`clang-format` and `swiftformat`.
-These commands will get the right versions:
+#### Additional Crashlytics notes for watchOS
 
-```
-brew upgrade https://raw.githubusercontent.com/Homebrew/homebrew-core/e3496d9/Formula/clang-format.rb
-brew upgrade https://raw.githubusercontent.com/Homebrew/homebrew-core/7963c3d/Formula/swiftformat.rb
-```
+Using Crashlytics with watchOS has limited support. Due to watchOS restrictions,
+mach exceptions and signal crashes are not recorded. (Crashes in SwiftUI are
+generated as mach exceptions, so will not be recorded).
 
-Note: if you already have a newer version of these installed you may need to
-`brew switch` to this version.
+## Combine
 
-To update this section, find the versions of clang-format and swiftformat.rb to
-match the versions in the CI failure logs
-[here](https://github.com/Homebrew/homebrew-core/tree/master/Formula).
-
-### Running Unit Tests
-
-Select a scheme and press Command-u to build a component and run its unit tests.
-
-#### Viewing Code Coverage
-
-First, make sure that [xcov](https://github.com/nakiostudio/xcov) is installed with `gem install xcov`.
-
-After running the `AllUnitTests_iOS` scheme in Xcode, execute
-`xcov --workspace Firebase.xcworkspace --scheme AllUnitTests_iOS --output_directory xcov_output`
-at Example/ in the terminal. This will aggregate the coverage, and you can run `open xcov_output/index.html` to see the results.
-
-### Running Sample Apps
-In order to run the sample apps and integration tests, you'll need valid
-`GoogleService-Info.plist` files for those samples. The Firebase Xcode project contains dummy plist
-files without real values, but can be replaced with real plist files. To get your own
-`GoogleService-Info.plist` files:
-
-1. Go to the [Firebase Console](https://console.firebase.google.com/)
-2. Create a new Firebase project, if you don't already have one
-3. For each sample app you want to test, create a new Firebase app with the sample app's bundle
-identifier (e.g. `com.google.Database-Example`)
-4. Download the resulting `GoogleService-Info.plist` and replace the appropriate dummy plist file
-(e.g. in [Example/Database/App/](Example/Database/App/));
-
-Some sample apps like Firebase Messaging ([Example/Messaging/App](Example/Messaging/App)) require
-special Apple capabilities, and you will have to change the sample app to use a unique bundle
-identifier that you can control in your own Apple Developer account.
-
-## Specific Component Instructions
-See the sections below for any special instructions for those components.
-
-### Firebase Auth
-
-If you're doing specific Firebase Auth development, see
-[the Auth Sample README](Example/Auth/README.md) for instructions about
-building and running the FirebaseAuth pod along with various samples and tests.
-
-### Firebase Database
-
-To run the Database Integration tests, make your database authentication rules
-[public](https://firebase.google.com/docs/database/security/quickstart).
-
-### Firebase Storage
-
-To run the Storage Integration tests, follow the instructions in
-[FIRStorageIntegrationTests.m](Example/Storage/Tests/Integration/FIRStorageIntegrationTests.m).
-
-#### Push Notifications
-
-Push notifications can only be delivered to specially provisioned App IDs in the developer portal.
-In order to actually test receiving push notifications, you will need to:
-
-1. Change the bundle identifier of the sample app to something you own in your Apple Developer
-account, and enable that App ID for push notifications.
-2. You'll also need to
-[upload your APNs Provider Authentication Key or certificate to the Firebase Console](https://firebase.google.com/docs/cloud-messaging/ios/certs)
-at **Project Settings > Cloud Messaging > [Your Firebase App]**.
-3. Ensure your iOS device is added to your Apple Developer portal as a test device.
-
-#### iOS Simulator
-
-The iOS Simulator cannot register for remote notifications, and will not receive push notifications.
-In order to receive push notifications, you'll have to follow the steps above and run the app on a
-physical device.
-
-## Community Supported Efforts
-
-We've seen an amazing amount of interest and contributions to improve the Firebase SDKs, and we are
-very grateful!  We'd like to empower as many developers as we can to be able to use Firebase and
-participate in the Firebase community.
-
-### macOS and tvOS
-Thanks to contributions from the community, FirebaseABTesting, FirebaseAuth, FirebaseCore,
-FirebaseDatabase, FirebaseMessaging, FirebaseFirestore,
-FirebaseFunctions, FirebaseRemoteConfig, and FirebaseStorage now compile, run unit tests, and work on
-macOS and tvOS.
-
-For tvOS, checkout the [Sample](Example/tvOSSample).
-
-Keep in mind that macOS and tvOS are not officially supported by Firebase, and this repository is
-actively developed primarily for iOS. While we can catch basic unit test issues with Travis, there
-may be some changes where the SDK no longer works as expected on macOS or tvOS. If you encounter
-this, please [file an issue](https://github.com/firebase/firebase-ios-sdk/issues).
-
-Note that the Firebase pod is not available for macOS and tvOS.
-
-To install, add a subset of the following to the Podfile:
-
-```
-pod 'FirebaseABTesting'
-pod 'FirebaseAuth'
-pod 'FirebaseCore'
-pod 'FirebaseDatabase'
-pod 'FirebaseFirestore'
-pod 'FirebaseFunctions'
-pod 'FirebaseMessaging'
-pod 'FirebaseRemoteConfig'
-pod 'FirebaseStorage'
-```
+Thanks to contributions from the community, _FirebaseCombineSwift_ contains
+support for Apple's Combine framework. This module is currently under
+development and not yet supported for use in production environments. For more
+details, see the [docs](FirebaseCombineSwift/README.md) within this repo.
 
 ## Roadmap
 
-See [Roadmap](ROADMAP.md) for more about the Firebase iOS SDK Open Source
+See [Roadmap](ROADMAP.md) for more about the Firebase Apple SDK Open Source
 plans and directions.
 
 ## Contributing
 
-See [Contributing](CONTRIBUTING.md) for more information on contributing to the Firebase
-iOS SDK.
+For information on how to contribute, set up the development environment, build,
+or test the SDK, see the [Contributing Guide](CONTRIBUTING.md).
 
 ## License
 
-The contents of this repository is licensed under the
+The contents of this repository are licensed under the
 [Apache License, version 2.0](http://www.apache.org/licenses/LICENSE-2.0).
 
 Your use of Firebase is governed by the

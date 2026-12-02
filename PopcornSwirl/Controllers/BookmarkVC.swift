@@ -11,7 +11,7 @@
 import UIKit
 import AVFoundation
 import AVKit
-import Firebase
+import FirebaseAuth
 import GoogleMobileAds
 
 
@@ -19,7 +19,7 @@ class BookmarkVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
 
     @IBOutlet weak var bookmarkTableView: UITableView!
     @IBOutlet weak var mainViewTopConstraint: NSLayoutConstraint!
-    @IBOutlet weak var bannerView: GADBannerView!
+    @IBOutlet weak var bannerView: BannerView!
     
     
     var indexPath = IndexPath()
@@ -53,7 +53,7 @@ class BookmarkVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
         bannerView.delegate = self
         bannerView.adUnitID = "ca-app-pub-3940256099942544/2934735716"
         bannerView.rootViewController = self
-        bannerView.load(GADRequest())
+        bannerView.load(Request())
     }
     func tableView(_ bookmarkTableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return dataSource.count
@@ -119,10 +119,16 @@ class BookmarkVC: UIViewController, UITableViewDelegate, UITableViewDataSource, 
         }
     }
 }
-extension BookmarkVC: GADBannerViewDelegate {
-    func adViewDidReceiveAd(_ bannerView: GADBannerView) {
+
+extension BookmarkVC: BannerViewDelegate {
+    func bannerViewDidReceiveAd(_ bannerView: BannerView) {
+        print("Banner loaded")
     }
-    func adView(_bannerView: GADBannerView, didFailToReceiveAdWithError error: GADRequestError) {
-        print(" Error receiving add on bookmarked view \(error.localizedDescription)")
+
+    func bannerView(
+        _ bannerView: BannerView,
+        didFailToReceiveAdWithError error: Error
+    ) {
+        print("Banner failed: \(error.localizedDescription)")
     }
 }

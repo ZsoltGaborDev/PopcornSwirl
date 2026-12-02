@@ -6,7 +6,7 @@
 //  Copyright © 2019 zsolt. All rights reserved.
 //
 import UIKit
-import Firebase
+import FirebaseAuth
 
 class LoginVC: UIViewController {
 

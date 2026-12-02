@@ -7,7 +7,6 @@
 //
 
 import Foundation
-import Firebase
 import FirebaseFirestore
 
 extension DocumentSnapshot {

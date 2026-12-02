@@ -9,7 +9,7 @@
 import UIKit
 import AVFoundation
 import AVKit
-import Firebase
+import FirebaseFirestore
 
 protocol BookmarkCellDelegate {
     func removeFromBookmarked(_ cell: BookmarkCell)

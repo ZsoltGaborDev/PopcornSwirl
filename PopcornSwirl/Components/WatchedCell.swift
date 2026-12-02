@@ -9,7 +9,7 @@
 import UIKit
 import AVKit
 import AVFoundation
-import Firebase
+import FirebaseFirestore
 
 protocol WatchedCellDelegate {
     var tableViewDelegate: UITableView! { get set }
