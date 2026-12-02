@@ -1,0 +1,37 @@
+# macOS
+.DS_Store
+._*
+
+# Xcode build output and local user settings
+/build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xccheckout
+*.xcscmblueprint
+
+# CocoaPods: restore dependencies with pod install.
+# Keep Podfile, Podfile.lock, and shared workspace files in Git.
+/Pods/
+
+# Swift Package Manager: keep Package.resolved in Git.
+.build/
+.swiftpm/
+
+# Archives, exported apps, debug symbols, and test results
+*.xcarchive
+*.ipa
+*.dSYM
+*.dSYM.zip
+*.xcresult
+
+# Local secrets and signing credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+Secrets.plist
+*.p12
+*.p8
+*.mobileprovision
+*.provisionprofile
